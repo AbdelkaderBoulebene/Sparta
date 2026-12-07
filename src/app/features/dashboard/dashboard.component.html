@@ -49,3 +49,30 @@
     }
   </div>
 }
+
+<h2 class="section-title">Sauvegarde &amp; transfert</h2>
+<mat-card class="sparta-card backup-card">
+  <p class="backup-hint">
+    Exporte tes programmes et tes séances dans un fichier pour les sauvegarder
+    ou les transférer entre ton téléphone et ton PC.
+  </p>
+  <div class="backup-actions">
+    <button mat-flat-button (click)="exportData()" [disabled]="busy()">
+      <mat-icon>download</mat-icon>
+      Exporter
+    </button>
+    <button mat-stroked-button (click)="copyData()" [disabled]="busy()">
+      <mat-icon>content_copy</mat-icon>
+      Copier
+    </button>
+    <button mat-stroked-button (click)="pickImport(fileInput, 'merge')" [disabled]="busy()">
+      <mat-icon>upload</mat-icon>
+      Importer (fusionner)
+    </button>
+    <button mat-stroked-button color="warn" (click)="pickImport(fileInput, 'replace')" [disabled]="busy()">
+      <mat-icon>sync</mat-icon>
+      Importer (remplacer)
+    </button>
+  </div>
+  <input #fileInput type="file" accept="application/json,.json" hidden (change)="onImportFile($event)" />
+</mat-card>
